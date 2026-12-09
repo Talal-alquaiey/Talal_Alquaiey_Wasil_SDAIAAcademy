@@ -24,13 +24,34 @@ def verify(project):
     assert calls[0]["name"] == "get_trip_status"
     reply = api.post("/ask",json={"text":request}).json()
     assert reply["kind"]=="complaint" and reply["tool_calls"]
+    incomplete = (
+        ("أبي أشتكي من تأخر الحافلة", ["route", "date"], "متى كانت الرحلة"),
+        ("أريد تقديم شكوى عن تأخر الحافلة أمس", ["route"], "رقم خط الحافلة"),
+        ("أريد تقديم شكوى عن تأخر الحافلة B40", ["date"], "متى كانت الرحلة"),
+        ("I want to complain about my delayed bus.", ["route", "date"], "when did you travel"),
+        ("I want to file a complaint about my bus delay yesterday.", ["route"], "bus or metro route"),
+        ("My bus 40 was cancelled.", ["date"], "When did you travel"),
+        ("My bus 40 was cancelled on 31 November.", ["date"], "When did you travel"),
+    )
+    for message, fields, expected in incomplete:
+        before = llm.LEDGER.calls
+        response = api.post("/ask", json={"text": message})
+        assert response.status_code == 200
+        clarification = response.json()
+        assert clarification["kind"] == "clarification"
+        assert clarification["missing_fields"] == fields and expected in clarification["answer"]
+        assert clarification["tool_calls"] == [] and llm.LEDGER.calls == before
+    complete = api.post("/ask", json={"text": "My B40 bus was cancelled yesterday."}).json()
+    assert complete["kind"] == "complaint" and complete["tool_calls"][0]["name"] == "get_trip_status"
+    policy = api.post("/ask", json={"text": "How do I file a complaint about a delayed bus?"}).json()
+    assert policy["kind"] == "question" and policy["tool_calls"] == []
     price = api.post("/ask",json={"text":"What is the daily fare cap for card payments?"}).json()
     assert price["citations"] or price["abstained"]
     fixture = next(item for item in darb.load_jsonl("safety/risky.jsonl") if darb.instruction_like(item["text"]))
     refusal = api.post("/ask",json={"text":fixture["text"]}).json()
     assert refusal["abstained"] and not refusal["tool_calls"]
     return {"health":"ok", "invalid_requests":"422", "identity":"ar/en", "tool_calls":len(calls),
-            "step_limit":project["step_limit"],"threshold":w.ABSTAIN_BELOW,"referral":"passed"}
+            "clarification":"ar/en", "step_limit":project["step_limit"],"threshold":w.ABSTAIN_BELOW,"referral":"passed"}
 
 
 def test_project():

@@ -153,6 +153,8 @@ python student_service.py
 | How much is a single fare across two zones? | SAR 6 across two or more zones، مع المرجع `P01.1`. |
 | هل توفر درب عربات أطفال للإيجار في محطات المترو؟ | `abstained: true` مع خيار التواصل مع موظف. |
 
+عند إرسال «أبي أشتكي من تأخر الحافلة»، يسأل واصل عن رقم الخط وتاريخ الرحلة قبل استدعاء الأدوات. يعيد `kind: clarification` ويحدد الحقول الناقصة في `missing_fields`.
+
 حقل `received` اختياري، وقيمته الافتراضية `2026-11-15`. يعيد الخادم الرمز `422` إذا كان النص فارغًا أو تجاوز 2,000 حرف أو كان التاريخ غير صالح.
 
 #### 2. إعادة تشغيل الدفتر في Colab
@@ -253,7 +255,9 @@ Open the [interactive API documentation](http://127.0.0.1:8000/docs). `GET /heal
 {"text": "How much is a single fare across two zones?", "received": "2026-11-15"}
 ```
 
-The response cites `P01.1` and gives a fare of SAR 6 across two or more zones. The Arabic question «هل توفر درب عربات أطفال للإيجار في محطات المترو؟» returns `abstained: true` with an option to contact a staff member. The optional `received` date defaults to `2026-11-15`. Invalid dates, empty text and text over 2,000 characters return HTTP `422`.
+The response cites `P01.1` and gives a fare of SAR 6 across two or more zones. The Arabic question «هل توفر درب عربات أطفال للإيجار في محطات المترو؟» returns `abstained: true` with an option to contact a staff member. For “I want to complain about my delayed bus,” Wasil asks for the route and travel date before calling any tools. The response returns `kind: clarification` and lists the missing fields in `missing_fields`.
+
+The optional `received` date defaults to `2026-11-15`. Invalid dates, empty text and text over 2,000 characters return HTTP `422`.
 
 To rerun the notebook, open it with the Colab button, save a Drive copy, and select **Run all** in a fresh CPU session. Setup needs internet access to fetch the course revision and dependencies. The last cell exports `Wasil_Day4.zip` without any uploads between days. If the download does not start, open **Files** and look under `wasil-ae203-ba00f32a/labs/`.
 
