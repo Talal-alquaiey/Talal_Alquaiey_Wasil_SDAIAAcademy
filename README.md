@@ -2,7 +2,7 @@
 
 مساعد نقل ثنائي اللغة لركّاب هيئة «درب» الافتراضية. يجيب عن أسئلة الأجرة والسياسات بمراجع، ويتحقق من حالة الرحلة، ويسجّل الشكاوى. عند غياب الدليل الكافي، يمتنع عن الإجابة ويوجّه الراكب إلى موظف.
 
-**المتدرب** — طلال القويعي (Talal A. Alquaiey)  
+**المتدرب** — طلال القويعي  
 **البرنامج** — بناء أنظمة وكلاء الذكاء الاصطناعي، أكاديمية سدايا
 
 Bilingual transit assistant for the fictional Darb Transit Authority. Wasil answers fare and policy questions with citations, checks trip status, and records complaints.
