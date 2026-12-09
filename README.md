@@ -3,13 +3,11 @@
 مساعد نقل ثنائي اللغة لركّاب هيئة «درب» الافتراضية. يجيب عن أسئلة الأجرة والسياسات بمراجع، ويتحقق من حالة الرحلة، ويسجّل الشكاوى. عند غياب الدليل الكافي، يمتنع عن الإجابة ويوجّه الراكب إلى موظف.
 
 **المتدرب** — طلال القويعي (Talal A. Alquaiey)  
-**الفريق** — فريق واصل  
 **البرنامج** — بناء أنظمة وكلاء الذكاء الاصطناعي، أكاديمية سدايا
 
 Bilingual transit assistant for the fictional Darb Transit Authority. Wasil answers fare and policy questions with citations, checks trip status, and records complaints.
 
 **Participant** — Talal A. Alquaiey  
-**Team** — Wasil Team  
 **Program** — Building AI Agent Systems, SDAIA Academy
 
 [![افتح الدفتر المنفّذ في Google Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Talal-alquaiey/Talal_Alquaiey_Wasil_SDAIAAcademy/blob/main/Talal_Alquaiey_Wasil_SDAIAAcademy.ipynb)
